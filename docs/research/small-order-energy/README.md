@@ -7,14 +7,14 @@
 令 (A) 为邻接矩阵，(A_+) 和 (A_-) 为其半正定的正、负谱部分，满足 (A=A_+-A_-) 和 (mathrm{tr}(A_+^2)=s^+(G))。对任意半正定矩阵 (K)，
 
 ```math
-s^+(G)-igl(2operatorname{tr}(AK)-operatorname{tr}(K^2)igr)
-=|A_+-K|_F^2+2operatorname{tr}(A_-K)ge0.
+s^+(G)-igl(2\operatorname{tr}(AK)-\operatorname{tr}(K^2)igr)
+=\|A_+-K\|_F^2+2\operatorname{tr}(A_-K)\ge0.
 ```
 
-第二项非负，因为 (operatorname{tr}(A_-K)=operatorname{tr}(A_-^{1/2}KA_-^{1/2}))。Floats 仅用来选择整数矩阵 (W)。令 (M=WW^	op) 和 (K=M/256^2)，用有溢出上界保护的整数运算核验下式左侧严格为正。
+第二项非负，因为 (\operatorname{tr}(A_-K)=\operatorname{tr}(A_-^{1/2}KA_-^{1/2}))。Floats 仅用来选择整数矩阵 (W)。令 (M=WW^	op) 和 (K=M/256^2)，用有溢出上界保护的整数运算核验下式左侧严格为正。
 
 ```math
-2cdot 256^2operatorname{tr}(AM)-operatorname{tr}(M^2)-3ncdot256^4>0.
+2\cdot256^2\operatorname{tr}(AM)-\operatorname{tr}(M^2)-3n\cdot256^4>0.
 ```
 
 | 阶数 | 枚举数 | 最大度至少 14 的图数 | 最小证书余量的分子 | 对应 graph6 |
@@ -54,3 +54,14 @@ elan run leanprover/lean4:v4.35.0 lean PlanarEnergy17.lean
 ```
 
 Lean 文件独立核验上述最小余量代表的矩阵迹及严格正余量。枚举的完备性和谱不等式的论证见上文。
+
+## 18 阶、最大度至少 14
+
+使用同一个 plantri 5.5 输出过滤器，18 阶的全部 37,044,222 个过滤输出通过整数证书。最小余量为 14,981,212,928 / 4,294,967,296，对应图的 graph6 为 `Q|eKKE@_K?o@_@_?o?K?@o?D~~w`。Lean 独立重算该图的两项整数迹及余量，定理无公理。低最大度范围沿用上文题仓中的论证。
+
+```sh
+python3 verify_planar_energy.py /path/to/plantri_minmax14 18
+elan run leanprover/lean4:v4.35.0 lean --trust=0 -DwarningAsError=true PlanarEnergy18.lean
+```
+
+[枚举日志](order18.log)

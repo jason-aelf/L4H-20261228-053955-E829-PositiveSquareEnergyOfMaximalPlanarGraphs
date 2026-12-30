@@ -1,0 +1,4 @@
+.research/plantri55/plantri_minmax14 -g 18 
+37044222 triangulations written to stdout; cpu=231.93 sec
+n=18 graphs=37044222 max_degree_at_least_14=37044222 minimum_certificate_margin=14981212928/4294967296 graph6='Q|eKKE@_K?o@_@_?o?K?@o?D~~w' status=verified
+n=18 processed=37044222 elapsed=973.928s
