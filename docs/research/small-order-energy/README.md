@@ -41,3 +41,16 @@ python3 verify_planar_energy.py /path/to/plantri 10 11 12 13 14 15 16
 Correia 的 Theorem 2 已覆盖 10 至 14 阶。题仓讨论另给出最大度至 13 的范围。这里采用相同的半正定迹方法，新增逐图生成、核验整数证书的独立计算，覆盖了 15 和 16 阶的所有度数。没有使用其他贡献者的代码。来源与背景见 [Akbari 等人，Conjecture 9.5(i)](https://arxiv.org/pdf/2506.07264v1#page=22)、[Correia v2.0，Theorem 2 和 §3](https://zenodo.org/records/25261422/files/planar-sq-energy-brandt.pdf)、[题仓的 Gram 证书讨论](https://github.com/lean4human/L4H-20261228-053955-E829-PositiveSquareEnergyOfMaximalPlanarGraphs/issues/2#issuecomment-8147943119) 和[最大度 13 的讨论](https://github.com/lean4human/L4H-20261228-053955-E829-PositiveSquareEnergyOfMaximalPlanarGraphs/issues/2#issuecomment-8203343314)。
 
 原创说明按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。重放脚本采用题仓的软件许可。
+
+## 17 阶、最大度至少 14
+
+输出过滤器仅跳过最大度较小的已生成图，不改变 plantri 的生成搜索树。用同一过滤器重放 15、16 阶，与未过滤计算记录的最大度至少 14 的图数分别一致。17 阶的全部 2,892,452 个过滤输出通过整数证书，最小分子为 13,560,599,188，对应 graph6 为 `P|eKKE@_K?o@_@_?o?M?@^~{`。本次验证覆盖 17 阶的高最大度图。低最大度范围见上文引用的题仓论证。
+
+```sh
+# Copy minimum_max_degree_14.c next to the plantri 5.5 source first.
+cc -O3 '-DPLUGIN="minimum_max_degree_14.c"' plantri.c -o plantri_minmax14
+python3 verify_planar_energy.py /path/to/plantri_minmax14 15 16 17
+elan run leanprover/lean4:v4.35.0 lean PlanarEnergy17.lean
+```
+
+Lean 文件独立核验上述最小余量代表的矩阵迹及严格正余量。枚举的完备性和谱不等式的论证见上文。
